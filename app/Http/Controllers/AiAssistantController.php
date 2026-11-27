@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ChatRequest;
+use App\Models\ChatMessage;
 use App\Services\HealthAiAssistantService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -24,9 +25,14 @@ class AiAssistantController extends Controller
         ]);
         $user->chatMessages()->create(['role' => 'assistant'] + $reply);
 
-        return response()->json(['reply' => $reply['content'], 'source' => $reply['source']]);
+        return response()->json([
+            'reply' => $reply['content'],
+            'html' => ChatMessage::renderMarkdown($reply['content']),
+            'source' => $reply['source'],
+        ]);
     }
 
+    /** Percakapan baru: hapus riwayat milik pengguna ini saja. */
     public function clear(Request $request): JsonResponse
     {
         $request->user()->chatMessages()->delete();

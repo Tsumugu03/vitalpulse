@@ -57,4 +57,14 @@
             <button class="btn btn-ghost w-full sm:w-auto">🔄 Regenerate QR</button>
         </form>
     @endif
+
+    <div class="mt-4 border-t border-slate-200 pt-4">
+        <a class="btn btn-primary w-full text-center sm:w-auto" href="{{ config('services.vitalpulse.apk_url') }}"
+           target="_blank" rel="noopener noreferrer">⬇ Download Aplikasi VitalPulse Sync (.apk)</a>
+        <p class="mt-2 text-xs text-slate-500">
+            Khusus Android. Setelah diunduh, buka file APK. Bila diminta, aktifkan <b>Izinkan dari sumber ini</b>
+            (<i>Unknown Sources / Install unknown apps</i>) untuk browser atau aplikasi Drive yang kamu pakai,
+            lalu matikan lagi setelah terpasang.
+        </p>
+    </div>
 </section>

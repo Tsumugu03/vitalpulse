@@ -59,47 +59,6 @@
             },
         };
     }
-
-    function assistant(initial, url) {
-        return {
-            messages: initial,
-            input: '',
-            busy: false,
-            init() { this.scroll(); },
-            scroll() { this.$nextTick(() => { this.$refs.log.scrollTop = this.$refs.log.scrollHeight; }); },
-            headers() {
-                return {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                };
-            },
-            async send(text) {
-                const message = (text ?? this.input).trim();
-                if (!message || this.busy) return;
-                this.busy = true;
-                this.input = '';
-                this.messages.push({ role: 'user', content: message });
-                this.scroll();
-                let reply = 'Pesan belum terkirim. Periksa koneksimu lalu coba lagi.';
-                try {
-                    const res = await fetch(url, { method: 'POST', headers: this.headers(), body: JSON.stringify({ message }) });
-                    if (res.ok) reply = (await res.json()).reply;
-                    else if (res.status === 429) reply = 'Terlalu banyak pesan. Tunggu sekitar 1 menit.';
-                    else if (res.status === 419 || res.status === 401) reply = 'Sesi berakhir. Muat ulang halaman.';
-                    else if (res.status === 422) reply = 'Pesan tidak valid (maksimal 500 karakter).';
-                } catch (e) { /* jaringan putus: pakai pesan bawaan */ }
-                this.messages.push({ role: 'assistant', content: reply });
-                this.busy = false;
-                this.scroll();
-            },
-            async clear() {
-                if (this.busy || !confirm('Hapus riwayat chat?')) return;
-                const res = await fetch(url, { method: 'DELETE', headers: this.headers() });
-                if (res.ok) this.messages = [];
-            },
-        };
-    }
 </script>
 @endpush
 

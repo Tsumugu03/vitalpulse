@@ -20,6 +20,7 @@
         <label class="block text-sm font-medium">Ulangi kata sandi
             <input class="field mt-1" type="password" name="password_confirmation" minlength="8" required autocomplete="new-password">
         </label>
+        @include('partials.turnstile')
         <button class="btn btn-primary w-full">Daftar</button>
     </form>
 

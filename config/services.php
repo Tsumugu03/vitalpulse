@@ -38,6 +38,20 @@ return [
         'timeout' => (int) env('GROQ_TIMEOUT', 20),
     ],
 
+    // Cloudflare Turnstile. Site key kosong = verifikasi dilewati (mis. testing offline).
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+        'verify_url' => 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+    ],
+
+    // Login dengan Google (Laravel Socialite). Redirect kosong = otomatis /auth/google/callback.
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
     'vitalpulse' => [
         'apk_url' => env('VITALPULSE_APK_URL')
             ?: 'https://drive.google.com/file/d/19ZiGFe_cZ5BUhu4fFfkKpZAwihKcoWWj/view?usp=drivesdk',

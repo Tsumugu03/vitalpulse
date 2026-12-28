@@ -15,7 +15,7 @@
             <input class="field mt-1" type="password" name="password" required autocomplete="current-password">
         </label>
         <label class="flex items-center gap-2 text-sm text-slate-600">
-            <input type="checkbox" name="remember" value="1" class="h-4 w-4 accent-teal-700"> Ingat saya
+            <input type="checkbox" name="remember" value="1" class="h-4 w-4 accent-emerald-700"> Ingat saya
         </label>
         @include('partials.turnstile')
         <button class="btn btn-primary w-full">Masuk</button>
@@ -36,7 +36,7 @@
         @endif
     </form>
 
-    <p class="mt-4 text-center text-sm">Belum punya akun? <a class="font-semibold text-teal-700" href="{{ route('register') }}">Daftar</a></p>
+    <p class="mt-4 text-center text-sm">Belum punya akun? <a class="font-semibold text-emerald-700 hover:underline" href="{{ route('register') }}">Daftar</a></p>
     @env('local')
         <p class="mt-2 text-center text-xs text-slate-400">Akun demo: mahasiswa@vitalpulse.test / password</p>
     @endenv

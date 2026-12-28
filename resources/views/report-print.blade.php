@@ -28,7 +28,7 @@
 @endphp
 <div class="no-print mx-auto flex max-w-3xl justify-between gap-2 p-4">
     <a class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm" href="{{ route('dashboard') }}">← Kembali</a>
-    <button class="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white" onclick="window.print()">Cetak / Simpan PDF</button>
+    <button class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white" onclick="window.print()">Cetak / Simpan PDF</button>
 </div>
 
 <article class="sheet mx-auto mb-6 max-w-3xl bg-white p-6 text-sm shadow">

@@ -34,8 +34,9 @@ return [
     'groq' => [
         'key' => env('GROQ_API_KEY'),
         'model' => env('GROQ_MODEL') ?: 'openai/gpt-oss-120b',
-        'url' => 'https://api.groq.com/openai/v1/chat/completions',
+        'url' => env('GROQ_API_URL', 'https://api.groq.com/openai/v1/chat/completions'),
         'timeout' => (int) env('GROQ_TIMEOUT', 20),
+        'cf_token' => env('CF_AIG_TOKEN'),
     ],
 
     // Cloudflare Turnstile. Site key kosong = verifikasi dilewati (mis. testing offline).

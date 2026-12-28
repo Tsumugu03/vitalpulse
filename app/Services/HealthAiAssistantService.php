@@ -322,7 +322,7 @@ class HealthAiAssistantService
 
         foreach ($flags as $flag) {
             $parts[] = '';
-            $parts[] = "⚠️ **{$flag['title']}.** {$flag['message']}";
+            $parts[] = "**Perhatian: {$flag['title']}.** {$flag['message']}";
         }
 
         return implode("\n", $parts);

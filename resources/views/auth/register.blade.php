@@ -24,6 +24,6 @@
         <button class="btn btn-primary w-full">Daftar</button>
     </form>
 
-    <p class="mt-4 text-center text-sm">Sudah punya akun? <a class="font-semibold text-teal-700" href="{{ route('login') }}">Masuk</a></p>
+    <p class="mt-4 text-center text-sm">Sudah punya akun? <a class="font-semibold text-emerald-700 hover:underline" href="{{ route('login') }}">Masuk</a></p>
 </div>
 @endsection

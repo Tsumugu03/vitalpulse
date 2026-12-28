@@ -16,13 +16,11 @@
     </div>
 @endif
 
-@include('partials.pairing')
-
 <div class="mt-4 grid gap-4 md:grid-cols-2">
     <section class="card">
         <h2 class="font-semibold">Unggah file CSV</h2>
         <p class="mt-1 text-sm text-slate-500">Kolom: <code class="break-all">date, steps, sleep_minutes, avg_heart_rate, spo2</code>. Tanggal berformat YYYY-MM-DD. Tanggal yang sudah ada akan diperbarui. Maksimal 5 MB.</p>
-        <a class="btn btn-ghost mt-3 w-full" href="{{ route('wearable.template') }}">⬇ Download Contoh Template CSV</a>
+        <a class="btn btn-ghost mt-3 w-full" href="{{ route('wearable.template') }}"><x-icon name="download" /> Download contoh template CSV</a>
         <form method="POST" action="{{ route('wearable.import') }}" enctype="multipart/form-data" class="mt-3 space-y-3"
               x-data="{ busy: false }" x-on:submit="busy = true">
             @csrf

@@ -95,7 +95,7 @@
                 @foreach ($recent as $row)
                     <li class="flex items-center justify-between py-2">
                         <span>{{ $row->checkin_date->format('d/m/Y') }} · skor <b>{{ $row->recovery_score }}</b></span>
-                        <a class="font-semibold text-teal-700" href="{{ route('checkin.create', ['date' => $row->checkin_date->toDateString()]) }}">Edit</a>
+                        <a class="font-semibold text-emerald-700 hover:underline" href="{{ route('checkin.create', ['date' => $row->checkin_date->toDateString()]) }}">Edit</a>
                     </li>
                 @endforeach
             </ul>

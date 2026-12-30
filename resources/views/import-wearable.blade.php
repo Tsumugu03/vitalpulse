@@ -74,4 +74,5 @@
         </div>
     @endif
 </section>
+@include('partials.pairing')
 @endsection
